@@ -1,0 +1,415 @@
+/* =========================================
+   1. NEARBUY DESIGN SYSTEM
+   ========================================= */
+   :root {
+    /* Brand Colors (Indigo & Slate) */
+    --primary: #4F46E5;       /* Indigo 600 - The main brand color */
+    --primary-dark: #4338CA;  /* Indigo 700 - Hover state */
+    --primary-light: #E0E7FF; /* Indigo 100 - Background accents */
+    
+    --secondary: #10B981;     /* Emerald - Success/Money */
+    --accent: #F43F5E;        /* Rose - Urgent actions */
+    
+    /* Neutrals (Professional Palette) */
+    --bg-body: #F3F4F6;       /* Cool Gray Background */
+    --bg-white: #FFFFFF;      /* Pure White */
+    --bg-surface: #F9FAFB;    /* Secondary Surface */
+    
+    --text-main: #111827;     /* Gray 900 - Headings */
+    --text-body: #374151;     /* Gray 700 - Readable Body */
+    --text-muted: #6B7280;    /* Gray 500 - Meta data */
+    
+    --border: #E5E7EB;        /* Gray 200 - Subtle borders */
+    --radius: 8px;            /* Tighter, professional corners */
+    
+    /* Professional Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+  
+  /* =========================================
+     2. BASE TYPOGRAPHY
+     ========================================= */
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-body);
+    font-size: 15px; /* Slightly larger for readability */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main);
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.025em; /* Tighter tracking for headings */
+  }
+  
+  a { text-decoration: none; color: inherit; transition: color 0.2s; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  button { font-family: inherit; }
+  
+  .app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  /* =========================================
+     3. NAVIGATION BAR (Clean Tech Look)
+     ========================================= */
+  .navbar {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 72px; /* Professional height */
+    display: flex;
+    align-items: center;
+  }
+  
+  .navbar-container {
+    max-width: 1280px; /* Wider container */
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .logo span {
+    color: var(--primary);
+  }
+  
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  
+  .nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  
+  .nav-link:hover {
+    color: var(--primary);
+  }
+  
+  /* User Profile Dropdown/Pill */
+  .nav-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    transition: all 0.2s;
+  }
+  
+  .nav-user:hover {
+    border-color: var(--primary);
+    background: var(--bg-white);
+  }
+  
+  .user-avatar {
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  /* =========================================
+     4. BUTTONS (Sharp & Professional)
+     ========================================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+  }
+  
+  .btn-primary {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+  
+  .btn-secondary {
+    background-color: white;
+    color: var(--text-main);
+    border-color: var(--border);
+  }
+  
+  .btn-secondary:hover {
+    background-color: var(--bg-surface);
+    border-color: var(--text-muted);
+  }
+  
+  .btn-danger {
+    background-color: #FEF2F2;
+    color: #DC2626;
+    border-color: #FECACA;
+  }
+  
+  /* =========================================
+     5. HERO SECTION (Engaging Gradient)
+     ========================================= */
+  .hero {
+    background: linear-gradient(120deg, #1e1b4b 0%, #312e81 100%);
+    color: white;
+    padding: 80px 20px 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+  
+  .hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    color: white;
+  }
+  
+  .hero p {
+    font-size: 1.25rem;
+    color: #A5B4FC;
+    margin-bottom: 40px;
+  }
+  
+  /* Modern Search Bar */
+  .search-box {
+    background: white;
+    border-radius: 12px; /* Slightly softer for input */
+    padding: 8px;
+    display: flex;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .search-input {
+    flex: 1;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    outline: none;
+    color: var(--text-main);
+  }
+  
+  .search-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .search-btn:hover { background: var(--primary-dark); }
+  
+  /* =========================================
+     6. CARD GRID & LAYOUT
+     ========================================= */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 32px;
+  }
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+    color: var(--text-main);
+  }
+  
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 32px;
+  }
+  
+  /* Pro Listing Card */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+  }
+  
+  .card-img-wrap {
+    height: 180px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #f3f4f6;
+  }
+  
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  
+  .card:hover .card-img { transform: scale(1.05); }
+  
+  .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+  
+  .card-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+  
+  .card-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-body);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  
+  .card-meta {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-top: 16px;
+    border-top: 1px solid var(--bg-body);
+  }
+  
+  /* =========================================
+     7. FORMS (Login, Register, Create)
+     ========================================= */
+  .form-container {
+    max-width: 440px;
+    margin: 60px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .form-group { margin-bottom: 20px; text-align: left; }
+  
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 8px;
+  }
+  
+  .form-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+    color: var(--text-main);
+    transition: border 0.2s, box-shadow 0.2s;
+    background: var(--bg-surface);
+  }
+  
+  .form-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+    outline: none;
+    background: white;
+  }
+  
+  /* =========================================
+     8. ADMIN & TABLES
+     ========================================= */
+  .table-container {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  
+  table { width: 100%; border-collapse: collapse; }
+  
+  thead { background: var(--bg-surface); border-bottom: 1px solid var(--border); }
+  
+  th {
+    padding: 12px 24px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  
+  td {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-body);
+  }
+  
+  tr:last-child td { border-bottom: none; }
